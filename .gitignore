@@ -1,0 +1,7 @@
+# CoinMarketCap API key — NEVER commit this file.
+config.php
+.env
+.env.local
+
+# PHP / server logs and caches
+*.log

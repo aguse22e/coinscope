@@ -1,0 +1,16 @@
+<?php
+// Copy this file to config.php and put your real CoinMarketCap API key there.
+// config.php is gitignored — NEVER commit it, and NEVER paste a real key here.
+//
+// How to get a key (free Basic tier):
+//   1. Create an account at https://coinmarketcap.com/api/
+//   2. Copy the API key from your dashboard.
+//   3. During the hackathon, register on DoraHacks with the SAME email
+//      you used for the CoinMarketCap account — your account is then
+//      upgraded to the Startup tier for the event. Do NOT buy Startup
+//      ($79/month); the upgrade is part of the hackathon.
+//
+// Alternative (no file needed): set the environment variable CMC_API_KEY
+// on your server instead of using config.php.
+
+define('CMC_API_KEY', 'YOUR_COINMARKETCAP_API_KEY_HERE');

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinScope — Crypto Market Dashboard &amp; Screener</title>
+<meta name="description" content="CoinScope: a crypto market dashboard and screener built on the CoinMarketCap API. Top listings, search, filters, sorting, gainers/losers and a watchlist. Built for the Build with CMC API Hackathon, track: Data and Visualisation.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>CoinScope</h1>
+    <p class="tagline">Crypto market dashboard &amp; screener — powered by the CoinMarketCap API</p>
+  </div>
+  <div class="top-actions">
+    <span id="sourceBadge" class="badge badge-demo">Loading…</span>
+    <span id="updatedAt" class="updated"></span>
+    <button id="refreshBtn" type="button">Refresh</button>
+  </div>
+</header>
+
+<main>
+  <div id="demoBanner" class="banner banner-demo" hidden>
+    <strong>Demo data.</strong> <span id="demoNote">No CoinMarketCap API key is set, so this is a fixed sample snapshot — not live prices.</span>
+    To see live data, set <code>CMC_API_KEY</code> — see README.md.
+    <button id="demoBtn" type="button">Load live data anyway</button>
+  </div>
+  <div id="errorBanner" class="banner banner-error" hidden></div>
+
+  <section class="stats" aria-label="Market overview">
+    <div class="stat"><span class="stat-label">Coins shown</span><span class="stat-value" id="statCount">—</span></div>
+    <div class="stat"><span class="stat-label">Combined market cap (shown)</span><span class="stat-value" id="statMcap">—</span></div>
+    <div class="stat"><span class="stat-label">Bitcoin dominance (shown)</span><span class="stat-value" id="statBtcDom">—</span></div>
+    <div class="stat"><span class="stat-label">Gainers (24h)</span><span class="stat-value up" id="statGainers">—</span></div>
+    <div class="stat"><span class="stat-label">Losers (24h)</span><span class="stat-value down" id="statLosers">—</span></div>
+  </section>
+
+  <section class="movers" aria-label="Top gainers and losers">
+    <div class="mover-box">
+      <h2>Top gainers · 24h</h2>
+      <p class="hint">Derived by sorting listings by % change (24h) — the CMC gainers-losers endpoint is not used.</p>
+      <ol id="gainersList" class="mover-list"></ol>
+    </div>
+    <div class="mover-box">
+      <h2>Top losers · 24h</h2>
+      <p class="hint">Derived by sorting listings by % change (24h) — the CMC gainers-losers endpoint is not used.</p>
+      <ol id="losersList" class="mover-list"></ol>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="control-row">
+      <label>Search
+        <input id="searchInput" type="search" placeholder="Name or symbol — e.g. bitcoin, SOL" autocomplete="off">
+      </label>
+      <label>Sort by
+        <select id="sortSelect">
+          <option value="cmc_rank">Rank (market cap)</option>
+          <option value="price">Price</option>
+          <option value="market_cap">Market cap</option>
+          <option value="volume_24h">Volume (24h)</option>
+          <option value="percent_change_24h">% change (24h)</option>
+          <option value="percent_change_7d">% change (7d)</option>
+        </select>
+      </label>
+      <label class="check"><input id="watchlistOnly" type="checkbox"> Watchlist only</label>
+    </div>
+    <div class="control-row filters">
+      <label>Min price (USD) <input id="minPrice" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Max price (USD) <input id="maxPrice" type="number" min="0" step="any" placeholder="Any"></label>
+      <label>Min market cap (USD) <input id="minMcap" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Min volume 24h (USD) <input id="minVol" type="number" min="0" step="any" placeholder="0"></label>
+      <label>Min % (24h) <input id="minChg" type="number" step="any" placeholder="-100"></label>
+      <label>Max % (24h) <input id="maxChg" type="number" step="any" placeholder="100"></label>
+      <button id="clearFilters" type="button">Clear filters</button>
+    </div>
+    <p id="resultCount" class="result-count"></p>
+  </section>
+
+  <section class="table-wrap" aria-label="Listings">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Coin</th><th>Price</th><th>24h %</th><th>7d %</th>
+          <th>Market cap</th><th>Volume (24h)</th><th>Watchlist</th>
+        </tr>
+      </thead>
+      <tbody id="coinTableBody">
+        <tr><td colspan="8">Loading listings…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="detail" class="detail" aria-label="Coin detail" hidden>
+    <h2 id="detailTitle">Coin detail</h2>
+    <p class="hint">Fetched live from the CMC quotes endpoint (<code>/v3/cryptocurrency/quotes/latest</code>) for the selected symbol.</p>
+    <dl id="detailBody" class="detail-grid"></dl>
+    <button id="detailClose" type="button">Close</button>
+  </section>
+</main>
+
+<footer>
+  <p>Data provided by CoinMarketCap — <a href="https://coinmarketcap.com/api/" target="_blank" rel="noopener">coinmarketcap.com/api</a>.
+  Built by Agus Kurniawan (DoraHacks: hacker4217b4e) for the Build with CMC API Hackathon — track: Data and Visualisation.
+  Source code: HTML, CSS, JavaScript and PHP only.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
